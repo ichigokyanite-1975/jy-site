@@ -571,7 +571,7 @@
         }, true);
 
         function render(data) {
-          const W = data.workshops || [];
+          const W = (data.workshops || []).filter(w => w.status !== 'sold-out');
           grid.innerHTML = W.map(w => `
           <article class="wi-card" data-status="${esc(w.status)}" data-tags="${esc((w.tags || []).join('|'))}">
             <div class="wi-art">
