@@ -455,8 +455,6 @@
     .wi-status.soon::before { background: transparent; border: 1px solid var(--muted); }
     .wi-status.sold-out { color: var(--muted); background: var(--off-white); }
     .wi-status.sold-out::before { background: var(--muted); opacity: 0.4; }
-    .wi-card.is-sold-out { opacity: 0.65; }
-    .wi-card.is-sold-out .wi-cta { pointer-events: none; color: var(--muted); }
     .wi-kits { top: auto; bottom: 14px; left: 14px; background: var(--ink); color: var(--off-white); }
 
     .wi-body { padding: 24px 26px 26px; display: flex; flex-direction: column; flex: 1; }
@@ -577,7 +575,7 @@
         function render(data) {
           const W = data.workshops || [];
           grid.innerHTML = W.map(w => `
-          <article class="wi-card${w.status === 'sold-out' ? ' is-sold-out' : ''}" data-status="${esc(w.status)}" data-tags="${esc((w.tags || []).join('|'))}">
+          <article class="wi-card" data-status="${esc(w.status)}" data-tags="${esc((w.tags || []).join('|'))}">
             <div class="wi-art">
               ${(w.imgs || []).length ? carousel(w) : (ART[w.art] || '')}
               <span class="wi-status ${esc(w.status)}">${w.status === 'now' ? 'Available now' : w.status === 'sold-out' ? 'Sold out' : 'Coming soon'}</span>
@@ -589,7 +587,7 @@
               <p class="wi-desc">${esc(w.desc || '')}</p>
               <div class="wi-tags">${(w.tags || []).map(t => `<span class="wi-tag">${esc(t)}</span>`).join('')}</div>
               ${w.price ? `<div class="wi-price"><span>Per pax</span><b>S$${esc(w.price)}</b></div>` : ''}
-              ${w.status === 'sold-out' ? '<div class="wi-cta"><span>Currently sold out</span></div>' : `<a class="wi-cta" href="${waLink(w)}" target="_blank" rel="noopener"><span>${w.status === 'now' ? 'Check availability on WhatsApp' : 'Ask to be notified'}</span><span>→</span></a>`}
+              <a class="wi-cta" href="${waLink(w)}" target="_blank" rel="noopener"><span>${w.status === 'now' ? 'Check availability on WhatsApp' : w.status === 'sold-out' ? 'Pre-order on WhatsApp' : 'Ask to be notified'}</span><span>→</span></a>
             </div>
           </article>`).join('');
           chips.innerHTML = F.map(([k, l]) => `<button type="button" data-f="${k}" aria-pressed="${k === 'all'}">${l}</button>`).join('');
