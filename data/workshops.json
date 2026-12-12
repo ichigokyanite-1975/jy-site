@@ -234,67 +234,183 @@
     }
   ],
   "instagram": [
-    "https://www.instagram.com/p/Dfq3cj8F4z9/",
-    "https://www.instagram.com/p/Dex_ut2nYhU/"
+    "https://www.instagram.com/p/DgzlS6PhvtA/",
+    "https://www.instagram.com/reel/Dgr_qgFBag2/",
+    "https://www.instagram.com/reel/DgpIw1nheRP/"
   ],
   "schedule": {
     "_note": "Monthly event calendar for workshop.html section 00. Optional fields per event (shown only when filled): time, duration, price, age, language, includes.",
-    "title_en": "December at the Studio",
-    "title_zh": "十二月工作坊",
+    "title_en": "Upcoming at the Studio",
+    "title_zh": "近期工作坊",
     "month": "2026-12",
     "events": [
       {
-        "id": "xmas-wreath",
-        "date": "2026-12-05",
-        "date_end": "2026-12-06",
+        "id": "xmas-wreath-13",
+        "date": "2026-12-13",
         "time": "2:00 PM",
+        "duration": "2 hours",
         "title_en": "Christmas Wreath-Making Workshop",
         "title_zh": "圣诞花环制作工作坊",
-        "desc": "Craft your very own festive wreath adorned with dried flowers and seasonal delights.",
+        "desc": "Create your own 20cm Xmas wreath with dried flowers in a relaxed, beginner-friendly workshop. Take home a festive decoration made by you!",
         "includes": "All materials provided · Beginners welcome",
         "book": [
           {
-            "label": "Sat 5 Dec",
-            "url": "https://www.eventbrite.sg/e/christmas-wreath-making-workshop-registration-2004580237452"
-          },
-          {
-            "label": "Sun 6 Dec",
-            "url": "https://www.eventbrite.sg/e/christmas-wreath-making-workshop-2-registration-2004637390398"
+            "label": "Sun 13 Dec",
+            "url": "https://www.eventbrite.sg/e/christmas-wreath-making-workshop-3-registration-2005587782045"
           }
         ]
       },
       {
-        "id": "diamond-ornament",
-        "date": "2026-12-05",
-        "date_end": "2026-12-06",
+        "id": "xmas-wreath-20",
+        "date": "2026-12-20",
+        "time": "2:00 PM",
+        "duration": "2 hours",
+        "title_en": "Christmas Wreath-Making Workshop",
+        "title_zh": "圣诞花环制作工作坊",
+        "desc": "Create your own 20cm Xmas wreath with dried flowers in a relaxed, beginner-friendly workshop. Take home a festive decoration made by you!",
+        "includes": "Sold out on Eventbrite",
+        "book": []
+      },
+      {
+        "id": "diamond-ornament-20",
+        "date": "2026-12-20",
         "time": "4:30 PM",
+        "duration": "1.5 hours",
         "title_en": "Diamond Art Christmas Ornaments Workshop",
         "title_zh": "钻石画圣诞挂饰工作坊",
-        "desc": "Add sparkle to your holiday décor with custom diamond-art ornaments you make yourself.",
+        "desc": "Create an 8 cm wooden Christmas ornament at this casual, in-person diamond art workshop with friends and family.",
         "includes": "All materials provided · Beginners welcome",
         "book": [
           {
-            "label": "Sat 5 Dec",
-            "url": "https://www.eventbrite.sg/e/diamond-art-christmas-ornaments-workshop-registration-2004636925006"
-          },
+            "label": "Sun 20 Dec",
+            "url": "https://www.eventbrite.sg/e/diamond-art-christmas-ornaments-workshop-3-registration-2005999974925"
+          }
+        ]
+      },
+      {
+        "id": "xmas-eve-basket",
+        "date": "2026-12-24",
+        "time": "5:00 PM",
+        "duration": "2 hours",
+        "title_en": "Christmas Eve Special: Dried Flower Basket Workshop",
+        "title_zh": "圣诞夜特别场：干花花篮工作坊",
+        "desc": "Choose colourful dried flowers and charming Christmas decorations to create a festive basket arrangement in this in-person workshop.",
+        "book": [
           {
-            "label": "Sun 6 Dec",
-            "url": "https://www.eventbrite.sg/e/diamond-art-christmas-ornaments-workshop-2-registration-2004760273946"
+            "label": "Thu 24 Dec",
+            "url": "https://www.eventbrite.sg/e/christmas-eve-special-dried-flower-basket-workshop-tickets-2006492047728"
           }
         ]
       },
       {
         "id": "calendar-frame",
         "date": "2026-12-26",
+        "date_end": "2026-12-27",
         "time": "2:00 PM",
+        "duration": "2 hours",
         "title_en": "2027 Pressed Flower Calendar Frame Workshop",
         "title_zh": "2027 压花日历相框工作坊",
-        "desc": "Welcome the new year with a botanical calendar frame made with pressed flowers.",
+        "desc": "Get creative and make your own 2027 calendar frame (23.1 × 31.5 cm) with pressed flowers in this fun, hands-on workshop!",
         "includes": "All materials provided · Beginners welcome",
         "book": [
           {
             "label": "Sat 26 Dec",
             "url": "https://www.eventbrite.sg/e/2027-pressed-flower-calendar-frame-workshop-registration-2004637222897"
+          },
+          {
+            "label": "Sun 27 Dec",
+            "url": "https://www.eventbrite.sg/e/2027-pressed-flower-calendar-frame-workshop-2-registration-2005587715847"
+          }
+        ]
+      },
+      {
+        "id": "pearl-lamp-27",
+        "date": "2026-12-27",
+        "time": "4:30 PM",
+        "duration": "2 hours",
+        "title_en": "A Little Light for 2027 ✨ Year-End Special Pearl Lamp Workshop",
+        "title_zh": "“点亮 2027”年终特别场：珍珠灯工作坊",
+        "desc": "Build a 15 × 30 cm pearl lamp with a battery-powered, USB-C rechargeable, tri-colour LED at this in-person workshop.",
+        "book": [
+          {
+            "label": "Sun 27 Dec",
+            "url": "https://www.eventbrite.sg/e/a-little-light-for-2027-year-end-special-pearl-lamp-workshop-tickets-2005587916447"
+          }
+        ]
+      },
+      {
+        "id": "calendar-frame-30",
+        "date": "2026-12-30",
+        "time": "6:00 PM",
+        "duration": "1.5 hours",
+        "title_en": "2027 Pressed Flower Calendar Frame Workshop",
+        "title_zh": "2027 压花日历相框工作坊",
+        "desc": "Get creative and make your own 2027 calendar frame (23.1 × 31.5 cm) with pressed flowers in this fun, hands-on workshop!",
+        "includes": "All materials provided · Beginners welcome",
+        "book": [
+          {
+            "label": "Wed 30 Dec",
+            "url": "https://www.eventbrite.sg/e/2027-pressed-flower-calendar-frame-workshop-3-registration-2005999952859"
+          }
+        ]
+      },
+      {
+        "id": "pearl-lamp-31",
+        "date": "2026-12-31",
+        "time": "2:00 PM",
+        "duration": "2 hours",
+        "title_en": "A Little Light for 2027 ✨ New Year’s Eve Pearl Lamp Workshop",
+        "title_zh": "“点亮 2027”跨年夜：珍珠灯工作坊",
+        "desc": "Build a 15 × 30 cm pearl lamp with a battery-powered, USB-C rechargeable, tri-colour LED at this in-person workshop.",
+        "book": [
+          {
+            "label": "Thu 31 Dec",
+            "url": "https://www.eventbrite.sg/e/a-little-light-for-2027-new-years-eve-pearl-lamp-workshop-tickets-2005587850249"
+          }
+        ]
+      },
+      {
+        "id": "pearl-lamp-03",
+        "date": "2027-01-03",
+        "time": "2:00 PM",
+        "duration": "2 hours",
+        "title_en": "A Little Light for 2027 ✨ New Year’s Pearl Lamp Workshop",
+        "title_zh": "“点亮 2027”新年：珍珠灯工作坊",
+        "desc": "Build a 15 × 30 cm pearl lamp with a battery-powered, USB-C rechargeable, tri-colour LED at this in-person workshop.",
+        "book": [
+          {
+            "label": "Sun 3 Jan",
+            "url": "https://www.eventbrite.sg/e/a-little-light-for-2027-new-years-pearl-lamp-workshop-tickets-2005999926781"
+          }
+        ]
+      },
+      {
+        "id": "crane-03",
+        "date": "2027-01-03",
+        "time": "7:00 PM",
+        "duration": "2 hours",
+        "title_en": "PU Leather Paper Crane Sewing Workshop",
+        "title_zh": "PU 皮革纸鹤缝制工作坊",
+        "desc": "Welcome the Lunar New Year by hand-stitching a 15 × 8 cm PU leather crane inspired by origami and good wishes.",
+        "book": [
+          {
+            "label": "Sun 3 Jan",
+            "url": "https://www.eventbrite.sg/e/pu-leather-paper-crane-sewing-workshop-tickets-2006000373116"
+          }
+        ]
+      },
+      {
+        "id": "crane-16",
+        "date": "2027-01-16",
+        "time": "3:00 PM",
+        "duration": "2 hours",
+        "title_en": "PU Leather Paper Crane Sewing Workshop",
+        "title_zh": "PU 皮革纸鹤缝制工作坊",
+        "desc": "Welcome the Lunar New Year by hand-stitching a 15 × 8 cm PU leather crane inspired by origami and good wishes.",
+        "book": [
+          {
+            "label": "Sat 16 Jan",
+            "url": "https://www.eventbrite.sg/e/pu-leather-paper-crane-sewing-workshop-2-tickets-2006000430287"
           }
         ]
       }
