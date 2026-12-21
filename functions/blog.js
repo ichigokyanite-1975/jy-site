@@ -37,18 +37,21 @@ export async function onRequestGet({ request, env }) {
   const article = articles[slug];
   if (!article) return passNoindex(request, env);
 
-  // Fetch rendered article HTML from Soro public API
+  // Fetch rendered article HTML from Soro public API (one retry: a single failed
+  // fetch at crawl time used to produce a thin page that Google judged a soft 404)
   let articleHTML = '';
-  try {
-    const soroResp = await fetch(`${SORO_API}${article.uuid}`, {
-      headers: { 'Accept': 'application/json' },
-    });
-    if (soroResp.ok) {
-      const soroData = await soroResp.json();
-      articleHTML = soroData.content || '';
+  for (let attempt = 0; attempt < 2 && !articleHTML; attempt++) {
+    try {
+      const soroResp = await fetch(`${SORO_API}${article.uuid}`, {
+        headers: { 'Accept': 'application/json' },
+      });
+      if (soroResp.ok) {
+        const soroData = await soroResp.json();
+        articleHTML = soroData.content || '';
+      }
+    } catch {
+      // try again, then degrade — page still loads and Soro's script hydrates client-side
     }
-  } catch {
-    // Degrade gracefully — page still loads, Soro script hydrates client-side
   }
 
   const esc = (s) => String(s)
@@ -300,13 +303,14 @@ export async function onRequestGet({ request, env }) {
 </body>
 </html>`;
 
-  // If Soro returned no article body, the page would be thin (soft 404 risk): keep it out of
-  // the index and out of the cache so the next request retries Soro.
+  // If Soro still returned no article body, answer 503 (temporary) instead of 200: Google
+  // keeps the URL and retries later, visitors still see the page (Soro's script fills it in),
+  // and the thin page is never cached.
   const hasBody = articleHTML.replace(/<[^>]+>/g, '').trim().length > 200;
   const headers = {
     'Content-Type': 'text/html;charset=UTF-8',
     'Cache-Control': hasBody ? 'public, max-age=3600, stale-while-revalidate=86400' : 'no-store',
   };
-  if (!hasBody) headers['X-Robots-Tag'] = 'noindex';
-  return new Response(html, { headers });
+  if (!hasBody) headers['Retry-After'] = '3600';
+  return new Response(html, { status: hasBody ? 200 : 503, headers });
 }
