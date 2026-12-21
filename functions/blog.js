@@ -5,6 +5,17 @@
 const EMBED_ID = '4e566dce-d375-42a8-a14f-133d48961b8f';
 const SORO_API = `https://app.trysoro.com/api/embed/${EMBED_ID}/article/`;
 
+// Pass a request through to the static blog.html shell, but tell search engines
+// not to index it. Used for slugs we have no article data for yet (e.g. a brand-new
+// Soro post): visitors still get the article via Soro's client-side embed, while Google
+// no longer sees an empty "Loading article…" page at a 200 status (a soft 404).
+async function passNoindex(request, env) {
+  const r = await env.ASSETS.fetch(request);
+  const out = new Response(r.body, r);
+  out.headers.set('X-Robots-Tag', 'noindex, follow');
+  return out;
+}
+
 export async function onRequestGet({ request, env }) {
   const url = new URL(request.url);
   const slug = url.searchParams.get('post');
@@ -20,11 +31,11 @@ export async function onRequestGet({ request, env }) {
     );
     articles = await metaResp.json();
   } catch {
-    return env.ASSETS.fetch(request);
+    return passNoindex(request, env);
   }
 
   const article = articles[slug];
-  if (!article) return env.ASSETS.fetch(request);
+  if (!article) return passNoindex(request, env);
 
   // Fetch rendered article HTML from Soro public API
   let articleHTML = '';
@@ -289,10 +300,13 @@ export async function onRequestGet({ request, env }) {
 </body>
 </html>`;
 
-  return new Response(html, {
-    headers: {
-      'Content-Type': 'text/html;charset=UTF-8',
-      'Cache-Control': 'public, max-age=3600, stale-while-revalidate=86400',
-    },
-  });
+  // If Soro returned no article body, the page would be thin (soft 404 risk): keep it out of
+  // the index and out of the cache so the next request retries Soro.
+  const hasBody = articleHTML.replace(/<[^>]+>/g, '').trim().length > 200;
+  const headers = {
+    'Content-Type': 'text/html;charset=UTF-8',
+    'Cache-Control': hasBody ? 'public, max-age=3600, stale-while-revalidate=86400' : 'no-store',
+  };
+  if (!hasBody) headers['X-Robots-Tag'] = 'noindex';
+  return new Response(html, { headers });
 }
