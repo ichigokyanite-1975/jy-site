@@ -52,7 +52,13 @@
 
   <url>
     <loc>https://ichigo.studio/workshop.html</loc>
-    <lastmod>2026-07-24</lastmod>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ichigo.studio/shop.html</loc>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

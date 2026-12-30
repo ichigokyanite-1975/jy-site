@@ -10,6 +10,7 @@ Allow: /blog.html
 Allow: /aromatherapy.html
 Allow: /conservatory.html
 Allow: /workshop.html
+Allow: /shop.html
 Allow: /links.html
 Allow: /founder.html
 Allow: /blog/
