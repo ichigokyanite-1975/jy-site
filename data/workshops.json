@@ -1,5 +1,5 @@
 {
-  "asof": "2026-12-31",
+  "asof": "2027-01-01",
   "_note": "Mirrors the ICHIGO walk-in dashboard (stock sheet). now = kits in studio, soon = kits arriving, price = S$ per pax, imgs = /p/workshops/*.jpg. Do not edit by hand.",
   "workshops": [
     {
@@ -61,7 +61,7 @@
       "en": "Dandelion Wish Dome",
       "zh": "蒲公英玻璃罩",
       "desc": "Seal a real preserved dandelion inside a mini glass dome. Small, quick and very giftable.",
-      "now": 16,
+      "now": 14,
       "soon": 8,
       "status": "now",
       "price": 30,
@@ -132,7 +132,7 @@
       "en": "Mini Flower Basket",
       "zh": "迷你永生花花篮",
       "desc": "Fill a little woven basket with preserved roses and dried blooms. A sweet table piece or gift.",
-      "now": 19,
+      "now": 18,
       "soon": 0,
       "status": "now",
       "price": 20,
