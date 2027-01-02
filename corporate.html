@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Corporate Workshops Singapore — ICHIGO Studio</title>
+  <meta name="description" content="Corporate team-building and event workshops in Singapore — preserved floral, aromatherapy and custom crafts, at your office or venue. Groups of 10–20. ICHIGO Studio." />
+  <meta name="keywords" content="corporate workshop Singapore, team building craft workshop, corporate event workshop, preserved flower workshop corporate, ICHIGO" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://ichigo.studio/corporate.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://ichigo.studio/corporate.html" />
+  <meta property="og:title" content="Corporate Workshops — ICHIGO Studio" />
+  <meta property="og:description" content="Creative team-building and event workshops in Singapore, at your venue." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Noto+Serif+JP:wght@200;300;400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --ink:         #0e0c0c;
+      --off-white:   #f7f4f0;
+      --warm-white:  #fdfbf8;
+      --blush:       #e8a2ad;
+      --blush-light: #f3d5da;
+      --muted:       #8a8480;
+      --border:      rgba(14,12,12,0.10);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--warm-white); color: var(--ink);
+      font-family: 'DM Sans', sans-serif; font-weight: 300;
+      overflow-x: hidden; cursor: none;
+    }
+
+    /* ── Custom cursor ── */
+    .cursor { position: fixed; width: 10px; height: 10px; background: var(--blush); border-radius: 50%; pointer-events: none; z-index: 9999; transform: translate(-50%,-50%); transition: width 0.2s ease, height 0.2s ease; }
+    .cursor-ring { position: fixed; width: 36px; height: 36px; border: 1px solid var(--ink); border-radius: 50%; pointer-events: none; z-index: 9998; transform: translate(-50%,-50%); transition: transform 0.35s cubic-bezier(.23,1,.32,1), width 0.25s, height 0.25s, border-color 0.2s; }
+
+    /* ── Noise overlay ── */
+    body::before {
+      content: ''; position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none; z-index: 0; opacity: 0.4;
+    }
+
+    /* ── NAV ── */
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 28px 56px; background: rgba(253,251,248,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+    .nav-links { display: flex; gap: 40px; list-style: none; }
+    .nav-links a { font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink); text-decoration: none; opacity: 0.55; transition: opacity 0.2s; font-family: 'DM Sans', sans-serif; font-weight: 400; }
+    .nav-links a:hover { opacity: 1; }
+    .nav-links a.active { opacity: 1; color: var(--blush); }
+
+    /* ── SHARED ── */
+    .btn-primary { display: inline-block; padding: 14px 36px; background: var(--ink); color: var(--off-white); font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; text-decoration: none; font-family: 'DM Sans', sans-serif; font-weight: 400; border: 1px solid var(--ink); transition: background 0.25s, color 0.25s; }
+    .btn-primary:hover { background: transparent; color: var(--ink); }
+    .btn-ghost { display: inline-block; font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); text-decoration: none; font-family: 'DM Sans', sans-serif; border-bottom: 1px solid var(--muted); padding-bottom: 2px; transition: color 0.2s, border-color 0.2s; }
+    .btn-ghost:hover { color: var(--ink); border-color: var(--ink); }
+
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* ── HERO ── */
+    .hero { min-height: 56vh; padding: 160px 56px 100px; border-bottom: 1px solid var(--border); position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; }
+    .hero-bg { position: absolute; font-family: 'Noto Serif JP', serif; font-size: 40vw; font-weight: 200; color: rgba(232,162,173,0.06); bottom: -4vw; right: -2vw; user-select: none; pointer-events: none; line-height: 1; }
+    .hero-inner { position: relative; z-index: 1; max-width: 680px; }
+    .hero-eyebrow { display: inline-flex; align-items: center; gap: 14px; font-size: 0.62rem; letter-spacing: 0.35em; text-transform: uppercase; font-family: 'DM Sans', sans-serif; color: var(--blush); margin-bottom: 28px; opacity: 0; animation: fadeUp 0.9s 0.1s ease forwards; }
+    .hero-eyebrow::before { content: ''; display: block; width: 32px; height: 1px; background: var(--blush); }
+    .hero-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(3.2rem, 6vw, 7rem); font-weight: 300; line-height: 0.95; letter-spacing: -0.02em; color: var(--ink); margin-bottom: 32px; opacity: 0; animation: fadeUp 1s 0.3s ease forwards; }
+    .hero-title em { font-style: italic; color: var(--blush); }
+    .hero-sub { font-size: 0.88rem; line-height: 2; color: var(--muted); max-width: 480px; opacity: 0; animation: fadeUp 1s 0.5s ease forwards; }
+    .hero-badges { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 28px; opacity: 0; animation: fadeUp 1s 0.65s ease forwards; }
+    .hero-badge { font-size: 0.58rem; letter-spacing: 0.18em; text-transform: uppercase; border: 1px solid var(--border); color: var(--muted); padding: 5px 12px; font-family: 'DM Sans', sans-serif; }
+
+    /* ── SECTION WRAPPER ── */
+    .section-wrap { padding: 100px 56px; border-bottom: 1px solid var(--border); }
+    .section-wrap.bg-off { background: var(--off-white); }
+    .section-header { display: grid; grid-template-columns: 1fr 1.6fr; gap: 100px; margin-bottom: 64px; align-items: end; }
+    .section-number { font-family: 'Cormorant Garamond', serif; font-size: 5rem; font-weight: 300; color: rgba(14,12,12,0.05); line-height: 1; margin-bottom: 8px; }
+    .section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.8rem, 2.6vw, 2.6rem); font-weight: 300; line-height: 1.15; color: var(--ink); }
+    .section-title em { font-style: italic; color: var(--blush); }
+    .section-intro { font-size: 0.86rem; line-height: 2.1; color: var(--muted); }
+    .body-text { font-size: 0.86rem; line-height: 2.1; color: var(--muted); margin-bottom: 16px; }
+
+    /* ── WORKSHOP LIST CARDS (aromatherapy) ── */
+    .workshop-grid { display: flex; flex-direction: column; }
+    .workshop-card {
+      display: grid; grid-template-columns: 56px 1fr auto;
+      gap: 32px; align-items: start;
+      padding: 36px 0;
+      border-top: 1px solid var(--border);
+      transition: background 0.2s;
+    }
+    .workshop-card:last-child { border-bottom: 1px solid var(--border); }
+    .workshop-card:hover { background: var(--off-white); margin: 0 -56px; padding: 36px 56px; }
+
+    .wc-kanji { font-family: 'Noto Serif JP', serif; font-size: 1.8rem; font-weight: 200; color: var(--blush); padding-top: 4px; }
+
+    .wc-body {}
+    .wc-category { display: inline-flex; align-items: center; gap: 10px; font-size: 0.56rem; letter-spacing: 0.28em; text-transform: uppercase; font-family: 'DM Sans', sans-serif; color: var(--blush); margin-bottom: 8px; }
+    .wc-category::before { content: ''; display: block; width: 16px; height: 1px; background: var(--blush); }
+    .wc-title { font-family: 'Cormorant Garamond', serif; font-size: 1.35rem; font-weight: 400; color: var(--ink); line-height: 1.2; margin-bottom: 10px; }
+    .wc-desc { font-size: 0.8rem; line-height: 1.9; color: var(--muted); }
+    .wc-note { display: inline-block; margin-top: 10px; font-size: 0.72rem; color: var(--muted); font-style: italic; }
+
+    /* Size options table within a card */
+    .wc-sizes {
+      display: flex; flex-direction: column;
+      margin-top: 16px;
+      border: 1px solid var(--border);
+    }
+    .wc-size-row {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--border);
+      gap: 20px;
+    }
+    .wc-size-row:last-child { border-bottom: none; }
+    .wc-size-label { font-size: 0.74rem; color: var(--ink); font-family: 'DM Sans', sans-serif; }
+    .wc-size-price { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-weight: 300; color: var(--ink); white-space: nowrap; }
+    .wc-size-price .size-suffix { font-size: 0.6rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); font-family: 'DM Sans', sans-serif; margin-left: 4px; }
+
+    /* Desktop price column */
+    .wc-price { text-align: right; flex-shrink: 0; padding-top: 4px; }
+    .wc-price-amount { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 300; color: var(--ink); line-height: 1; display: block; }
+    .wc-price-label { font-size: 0.58rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); font-family: 'DM Sans', sans-serif; display: block; margin-top: 4px; }
+
+    /* Mobile price — shown inside body when column hidden */
+    .wc-price-mobile { display: none; margin-top: 14px; }
+    .wc-price-mobile .wc-price-amount { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 300; color: var(--ink); }
+    .wc-price-mobile .wc-price-label { font-size: 0.58rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); font-family: 'DM Sans', sans-serif; margin-left: 6px; }
+
+    /* Placeholder image */
+    .wc-placeholder {
+      max-width: 180px; margin-top: 16px;
+      aspect-ratio: 1; border-radius: 4px;
+      background: linear-gradient(135deg, var(--blush-light) 0%, var(--off-white) 100%);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+    }
+    .wc-placeholder-kanji { font-family: 'Noto Serif JP', serif; font-size: 2rem; font-weight: 200; color: var(--blush); opacity: 0.6; }
+    .wc-placeholder-note { font-size: 0.56rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); font-family: 'DM Sans', sans-serif; }
+
+    /* ── ROTATING IMAGE ── */
+    .img-rotate { position: relative; width: 100%; aspect-ratio: 4/3; overflow: hidden; }
+    .img-rotate img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
+    .img-rotate img:nth-child(1) { animation: imgFade 8s ease-in-out infinite; }
+    .img-rotate img:nth-child(2) { animation: imgFade 8s ease-in-out infinite 4s; }
+    @keyframes imgFade { 0% { opacity: 0; } 10% { opacity: 1; } 45% { opacity: 1; } 55% { opacity: 0; } 100% { opacity: 0; } }
+
+    /* ── FLORAL PHOTO CARDS ── */
+    .floral-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+    .floral-card { background: var(--warm-white); border-right: 1px solid var(--border); display: flex; flex-direction: column; transition: background 0.25s; position: relative; overflow: hidden; }
+    .floral-card:nth-child(even) { border-right: none; }
+    .floral-card:hover { background: var(--off-white); }
+    .floral-card::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 2px; background: var(--blush); transition: width 0.4s ease; }
+    .floral-card:hover::after { width: 100%; }
+
+    .floral-placeholder { width: 100%; aspect-ratio: 4/3; background: linear-gradient(135deg, var(--blush-light) 0%, var(--off-white) 100%); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; }
+    .floral-placeholder-kanji { font-family: 'Noto Serif JP', serif; font-size: 3rem; font-weight: 200; color: var(--blush); opacity: 0.6; }
+    .floral-placeholder-note { font-size: 0.58rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); font-family: 'DM Sans', sans-serif; }
+    .illustration-note { display: block; margin-top: 10px; font-size: 0.62rem; color: var(--muted); font-style: italic; font-family: 'DM Sans', sans-serif; }
+
+    .floral-card-body { padding: 32px 36px 36px; flex: 1; display: flex; flex-direction: column; }
+    .floral-card-category { display: inline-flex; align-items: center; gap: 10px; font-size: 0.56rem; letter-spacing: 0.28em; text-transform: uppercase; font-family: 'DM Sans', sans-serif; color: var(--blush); margin-bottom: 12px; }
+    .floral-card-category::before { content: ''; display: block; width: 16px; height: 1px; background: var(--blush); }
+    .floral-card-title { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 400; color: var(--ink); line-height: 1.15; margin-bottom: 12px; }
+    .floral-card-desc { font-size: 0.78rem; line-height: 1.9; color: var(--muted); flex: 1; }
+    .floral-card-footer { display: flex; align-items: baseline; justify-content: space-between; margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--border); }
+    .floral-card-price-amount { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 300; color: var(--ink); }
+    .floral-card-price-note { font-size: 0.6rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); font-family: 'DM Sans', sans-serif; }
+
+    /* ── PRACTICAL INFO ── */
+    .info-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; border: 1px solid var(--border); }
+    .info-card { padding: 40px 36px; border-right: 1px solid var(--border); background: var(--warm-white); }
+    .info-card:last-child { border-right: none; }
+    .info-kanji { font-family: 'Noto Serif JP', serif; font-size: 1.8rem; font-weight: 200; color: var(--blush); margin-bottom: 16px; display: block; }
+    .info-title { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-weight: 400; color: var(--ink); margin-bottom: 14px; }
+    .info-text { font-size: 0.78rem; line-height: 1.9; color: var(--muted); }
+    .info-text strong { color: var(--ink); font-weight: 400; }
+
+    /* ── VENUE ── */
+    .venue-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+    .venue-card { background: var(--warm-white); border-right: 1px solid var(--border); display: flex; flex-direction: column; }
+    .venue-card:last-child { border-right: none; }
+    .venue-img { width: 100%; aspect-ratio: 3/2; }
+    .venue-placeholder-img { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; width: 100%; height: 100%; background: linear-gradient(135deg, var(--off-white) 0%, var(--blush-light) 100%); }
+    .venue-placeholder-img span { font-family: 'Noto Serif JP', serif; font-size: 2rem; font-weight: 200; color: var(--blush); opacity: 0.5; }
+    .venue-body { padding: 24px 28px; }
+    .venue-status { font-size: 0.56rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--blush); font-family: 'DM Sans', sans-serif; margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
+    .venue-status::before { content: ''; display: block; width: 5px; height: 5px; border-radius: 50%; background: var(--blush); opacity: 0.6; }
+    .venue-name { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-weight: 400; color: var(--ink); margin-bottom: 8px; }
+    .venue-desc { font-size: 0.74rem; line-height: 1.8; color: var(--muted); }
+
+    /* ── BOOKING POLICY ── */
+    .policy-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; border: 1px solid var(--border); }
+    .policy-item { padding: 32px 36px; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background: var(--warm-white); }
+    .policy-item:nth-child(even) { border-right: none; }
+    .policy-item:nth-last-child(-n+2) { border-bottom: none; }
+    .policy-key { font-size: 0.58rem; letter-spacing: 0.28em; text-transform: uppercase; color: var(--blush); font-family: 'DM Sans', sans-serif; margin-bottom: 10px; }
+    .policy-val { font-size: 0.84rem; line-height: 1.9; color: var(--ink); }
+    .policy-val em { color: var(--muted); font-style: normal; font-size: 0.78rem; }
+
+    /* ── CTA ── */
+    .cta-section { padding: 120px 56px; background: var(--ink); color: var(--off-white); display: grid; grid-template-columns: 1fr 1fr; gap: 100px; align-items: center; position: relative; overflow: hidden; }
+    .cta-section::before { content: ''; position: absolute; top: -200px; right: -200px; width: 500px; height: 500px; background: radial-gradient(circle, rgba(232,162,173,0.1) 0%, transparent 70%); pointer-events: none; }
+    .cta-eyebrow { font-size: 0.62rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--blush); font-family: 'DM Sans', sans-serif; margin-bottom: 24px; }
+    .cta-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.4rem, 4vw, 4rem); font-weight: 300; line-height: 1.05; }
+    .cta-title em { font-style: italic; color: var(--blush); }
+    .cta-right { display: flex; flex-direction: column; gap: 28px; }
+    .cta-body { font-size: 0.86rem; line-height: 2; color: rgba(247,244,240,0.5); }
+    .contact-link-label { font-size: 0.62rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--blush); margin-bottom: 8px; font-family: 'DM Sans', sans-serif; }
+    .contact-link { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; color: var(--off-white); text-decoration: none; border-bottom: 1px solid rgba(247,244,240,0.15); padding-bottom: 12px; margin-bottom: 24px; display: block; transition: color 0.2s, border-color 0.2s; }
+    .contact-link:hover { color: var(--blush); border-color: var(--blush); }
+
+    /* ── FOOTER ── */
+    footer { padding: 28px 56px; border-top: 1px solid rgba(247,244,240,0.08); display: flex; align-items: center; justify-content: space-between; background: var(--ink); color: rgba(247,244,240,0.3); }
+    .footer-copy { font-size: 0.65rem; letter-spacing: 0.15em; font-family: 'DM Sans', sans-serif; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 22px 28px; }
+      .nav-links { display: none; }
+      .hero { padding: 120px 28px 80px; }
+      .section-wrap { padding: 72px 28px; }
+      .section-header { grid-template-columns: 1fr; gap: 28px; margin-bottom: 40px; }
+      .workshop-card { grid-template-columns: 44px 1fr; gap: 16px; }
+      .workshop-card:hover { margin: 0; padding: 36px 0; }
+      .wc-price { display: none; }
+      .wc-price-mobile { display: block; }
+      .floral-grid { grid-template-columns: 1fr; }
+      .floral-card { border-right: none; border-bottom: 1px solid var(--border); }
+      .floral-card:last-child { border-bottom: none; }
+      .info-grid { grid-template-columns: 1fr; }
+      .info-card { border-right: none; border-bottom: 1px solid var(--border); }
+      .info-card:last-child { border-bottom: none; }
+      .venue-grid { grid-template-columns: 1fr; }
+      .venue-card { border-right: none; border-bottom: 1px solid var(--border); }
+      .venue-card:last-child { border-bottom: none; }
+      .policy-grid { grid-template-columns: 1fr; }
+      .policy-item { border-right: none; border-bottom: 1px solid var(--border) !important; }
+      .policy-item:last-child { border-bottom: none !important; }
+      .cta-section { grid-template-columns: 1fr; gap: 48px; padding: 80px 28px; }
+      footer { padding: 22px 28px; flex-direction: column; gap: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- NAV -->
+  <nav>
+    <a href="/index.html"><img src="BG removed logo.png" alt="ICHIGO Studio" style="height:38px; display:block;" /></a>
+    <ul class="nav-links">
+    <ul class="nav-links">
+      <li><a href="/conservatory.html">Conservatory</a></li>
+      <li><a href="/aromatherapy.html">Aromatherapy</a></li>
+      <li><a href="/workshop.html">Workshops</a></li>
+      <li><a href="/corporate.html" class="active">Corporate</a></li>
+      <li><a href="/links.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-bg">企</div>
+    <div class="hero-inner">
+      <div class="hero-eyebrow">ICHIGO Corporate</div>
+      <h1 class="hero-title">Creative workshops<br>for <em>your team.</em></h1>
+      <p class="hero-sub">Hands-on preserved floral, aromatherapy and custom craft sessions for team bonding, client appreciation, staff wellbeing and events. We bring everything to your office or chosen venue, and every participant takes home something they made.</p>
+      <div class="hero-badges">
+        <span class="hero-badge">10–20 pax per session</span>
+        <span class="hero-badge">At your venue</span>
+        <span class="hero-badge">English &amp; Mandarin</span>
+      </div>
+      <div style="display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin-top:32px;">
+        <a href="https://wa.me/6580978928?text=Hello%2C%20I%27d%20like%20a%20corporate%20workshop%20proposal." class="btn-primary" target="_blank" rel="noopener">Request a proposal</a>
+        <a href="#how" class="btn-ghost">How it works</a>
+      </div>
+    </div>
+  </section>
+
+  <style>#how .info-grid{grid-template-columns:repeat(4,1fr)}@media(max-width:900px){#how .info-grid{grid-template-columns:1fr 1fr}}@media(max-width:560px){#how .info-grid{grid-template-columns:1fr}}</style>
+  <section class="section-wrap" id="how">
+    <div class="section-header">
+      <div><div class="section-number">—</div><h2 class="section-title">How it<br><em>works</em></h2></div>
+      <p class="section-intro">A simple process, from first message to the day itself.</p>
+    </div>
+    <div class="info-grid">
+      <div class="info-card"><span class="info-kanji">一</span><h3 class="info-title">Tell us</h3><p class="info-text">Share your occasion, group size, preferred date and location.</p></div>
+      <div class="info-card"><span class="info-kanji">二</span><h3 class="info-title">Proposal</h3><p class="info-text">We send a tailored proposal with workshop options and a quote. No commitment to start the conversation.</p></div>
+      <div class="info-card"><span class="info-kanji">三</span><h3 class="info-title">Confirm</h3><p class="info-text">Confirm the date and secure it with a deposit. We then source and prepare all materials.</p></div>
+      <div class="info-card"><span class="info-kanji">四</span><h3 class="info-title">The session</h3><p class="info-text">Our tutor arrives with kits and guides your team through. Everyone leaves with a finished piece.</p></div>
+    </div>
+  </section>
+
+  <section class="section-wrap bg-off" id="formats">
+    <div class="section-header">
+      <div><div class="section-number">—</div><h2 class="section-title">Workshop<br><em>formats</em></h2></div>
+      <p class="section-intro">Popular choices for groups. We can also design a custom session around your theme or season.</p>
+    </div>
+    <div class="info-grid">
+      <div class="info-card"><span class="info-kanji">花</span><h3 class="info-title">Preserved floral</h3><p class="info-text">Glass domes and framed dried-flower pieces. Calm, beginner-friendly and keepsake-worthy.</p></div>
+      <div class="info-card"><span class="info-kanji">香</span><h3 class="info-title">Aromatherapy</h3><p class="info-text">Blend and craft your own scented products, with a short introduction to the ingredients.</p></div>
+      <div class="info-card"><span class="info-kanji">節</span><h3 class="info-title">Seasonal &amp; custom</h3><p class="info-text">Festive stations, themed sessions and combinations, such as a wreath station for a showroom event or Lunar New Year activity.</p></div>
+    </div>
+  </section>
+
+  <!-- ⑤ PRACTICAL INFO -->
+  <section class="section-wrap bg-off">
+    <div class="section-header">
+      <div>
+        <div class="section-number">—</div>
+        <h2 class="section-title">Practical<br><em>details</em></h2>
+        
+      </div>
+      <p class="section-intro">Everything you need to know before enquiring: where we run sessions, group sizes and how fees are structured.</p>
+    </div>
+    <div class="info-grid">
+      <div class="info-card">
+        <span class="info-kanji">所</span>
+        <h3 class="info-title">Location</h3>
+        <p class="info-text">We come to you — your office, a chosen venue, or a space you have arranged. We can also assist in sourcing a suitable classroom or studio space if needed.<br><br>
+        When ICHIGO is operating a pop-up stall or retail event, small group sessions may be possible on-site.</p>
+      </div>
+      <div class="info-card">
+        <span class="info-kanji">人</span>
+        <h3 class="info-title">Group Size</h3>
+        <p class="info-text"><strong>At a venue or pop-up location:</strong> Small groups welcome — details to be confirmed as locations are confirmed.<br><br>
+        <strong>At your location:</strong> Minimum <strong>10 pax</strong>, maximum <strong>20 pax</strong> per session.<br><br>
+        Children are welcome with adult supervision.</p>
+      </div>
+      <div class="info-card">
+        <span class="info-kanji">費</span>
+        <h3 class="info-title">Transport &amp; Tutor Fee</h3>
+        <p class="info-text">A flat fee of <strong>$100</strong> applies per session for transport and tutor, on top of the per-pax workshop cost.<br><br>
+        If a venue is sourced on your behalf, an additional <strong>$100 venue fee</strong> applies.<br><br>
+        Tuas, Jurong Island, and other outlying areas will incur a further surcharge. Please enquire for a quote.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ⑥ VENUES -->
+  <section class="section-wrap">
+    <div class="section-header">
+      <div>
+        <div class="section-number">—</div>
+        <h2 class="section-title">Example<br><em>Venues</em></h2>
+        
+      </div>
+      <p class="section-intro">These are examples of the types of classroom and studio spaces we are exploring across Singapore. Availability is subject to dates and confirmation — please enquire and we will work with you to find a suitable arrangement. A venue fee of <strong>$100</strong> applies on top of the Transport &amp; Tutor fee where a venue is sourced on your behalf.</p>
+    </div>
+    <div class="venue-grid">
+      <div class="venue-card">
+        <div class="venue-img"><div class="venue-placeholder-img"><span>所</span></div></div>
+        <div class="venue-body">
+          <div class="venue-status">Subject to availability</div>
+          <h3 class="venue-name">Central Singapore</h3>
+          <p class="venue-desc">Studio or classroom spaces in the central region — well connected, suitable for groups of 10–20 pax. Specific venues confirmed based on your preferred date.</p>
+        </div>
+      </div>
+      <div class="venue-card">
+        <div class="venue-img"><div class="venue-placeholder-img"><span>所</span></div></div>
+        <div class="venue-body">
+          <div class="venue-status">Subject to availability</div>
+          <h3 class="venue-name">East Singapore</h3>
+          <p class="venue-desc">Creative and event spaces in the east — convenient for groups based in that area. Exact venue and capacity confirmed upon booking.</p>
+        </div>
+      </div>
+      <div class="venue-card">
+        <div class="venue-img"><div class="venue-placeholder-img"><span>所</span></div></div>
+        <div class="venue-body">
+          <div class="venue-status">Subject to availability</div>
+          <h3 class="venue-name">Other Locations</h3>
+          <p class="venue-desc">We can explore other areas depending on your group's location. Let us know where works best and we will do our best to find something nearby.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ⑦ BOOKING POLICY -->
+  <section class="section-wrap bg-off">
+    <div class="section-header">
+      <div>
+        <div class="section-number">—</div>
+        <h2 class="section-title">Booking<br><em>policy</em></h2>
+        
+      </div>
+      <p class="section-intro">These terms apply to corporate bookings. We are a small independent studio — they let us source materials and prepare each session properly.</p>
+    </div>
+    <div class="policy-grid">
+      <div class="policy-item">
+        <div class="policy-key">Advance Notice</div>
+        <div class="policy-val">All bookings require a minimum of <strong>2 months' notice</strong> from the intended session date. <em>This allows time for sourcing materials and preparing your session properly.</em></div>
+      </div>
+      <div class="policy-item">
+        <div class="policy-key">Deposit</div>
+        <div class="policy-val">A <strong>50% non-refundable deposit</strong> is required upon confirmation. <em>This covers materials purchased specifically for your session.</em></div>
+      </div>
+      <div class="policy-item">
+        <div class="policy-key">Date Change</div>
+        <div class="policy-val">One complimentary date change is available per booking. <em>The new date is subject to availability. Please give as much notice as possible.</em></div>
+      </div>
+      <div class="policy-item">
+        <div class="policy-key">Cancellation</div>
+        <div class="policy-val">Deposits are non-refundable. In the event of cancellation, the deposit will not be returned as materials will already have been ordered.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SAMPLE PROPOSALS placeholder: add when redacted PDFs are ready -->
+
+  <!-- ⑧ CTA -->
+  <section class="cta-section">
+    <div>
+      <div class="cta-eyebrow">Book a Session</div>
+      <h2 class="cta-title">Let's make<br>something<br><em>together.</em></h2>
+    </div>
+    <div class="cta-right">
+      <p class="cta-body">Tell us which workshop interests you, your group size, preferred dates, and location — and we'll put together a proposal. No commitment needed to start the conversation.</p>
+      <div>
+        <div class="contact-link-label">WhatsApp</div>
+        <a href="https://wa.me/6580978928?text=Hello%2C%20I%27d%20like%20to%20enquire%20about%20an%20ICHIGO%20workshop." class="contact-link" target="_blank" rel="noopener">Start a conversation</a>
+        <div class="contact-link-label">Email</div>
+        <a href="mailto:ichigo.studio1975@gmail.com" class="contact-link">ichigo.studio1975@gmail.com</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <span class="footer-copy">© 2026 ICHIGO Studio. All rights reserved.</span>
+    <img src="BG removed logo.png" alt="ICHIGO Studio" style="height:28px; opacity:0.5;" />
+  </footer>
+
+  <script>
+    const cursor = document.getElementById('cursor');
+    const ring   = document.getElementById('cursorRing');
+    if (cursor && ring) {
+      document.addEventListener('mousemove', e => {
+        cursor.style.left = e.clientX + 'px';
+        cursor.style.top  = e.clientY + 'px';
+        ring.style.left   = e.clientX + 'px';
+        ring.style.top    = e.clientY + 'px';
+      });
+      document.querySelectorAll('a, button').forEach(el => {
+        el.addEventListener('mouseenter', () => {
+          cursor.style.width  = '18px'; cursor.style.height = '18px';
+          ring.style.width    = '52px'; ring.style.height   = '52px';
+          ring.style.borderColor = 'var(--blush)';
+        });
+        el.addEventListener('mouseleave', () => {
+          cursor.style.width  = '10px'; cursor.style.height = '10px';
+          ring.style.width    = '36px'; ring.style.height   = '36px';
+          ring.style.borderColor = 'var(--ink)';
+        });
+      });
+    }
+  </script>
