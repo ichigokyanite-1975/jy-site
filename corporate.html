@@ -409,7 +409,50 @@
     </div>
   </section>
 
-  <!-- SAMPLE PROPOSALS placeholder: add when redacted PDFs are ready -->
+  <style>
+    .pr-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:40px; }
+    .pr-card { display:flex; gap:28px; align-items:flex-start; }
+    .pr-thumb { flex:0 0 190px; padding:0; border:1px solid var(--border); background:#fff; cursor:pointer; box-shadow:0 10px 30px rgba(14,12,12,.08); }
+    .pr-thumb img { width:100%; height:auto; display:block; }
+    .pr-body h3 { font-family:'Cormorant Garamond',serif; font-weight:400; font-size:1.5rem; line-height:1.2; }
+    .pr-zh { color:var(--blush); font-size:.85rem; margin:2px 0 10px; }
+    .pr-body p { font-size:.85rem; line-height:1.8; color:var(--muted); }
+    .pr-actions { display:flex; gap:18px; align-items:center; flex-wrap:wrap; margin-top:18px; }
+    .pr-actions .btn-primary { cursor:pointer; font-family:inherit; }
+    .pr-note { font-size:.72rem; color:var(--muted); margin-top:28px; letter-spacing:.04em; }
+    #prModal { position:fixed; inset:0; z-index:500; background:rgba(14,12,12,.88); display:none; overflow-y:auto; padding:56px 16px; }
+    #prModal.open { display:block; }
+    #prModal img { display:block; width:min(720px,100%); margin:0 auto 20px; background:#fff; }
+    #prClose { position:fixed; top:14px; right:22px; z-index:501; background:none; border:0; color:#fff; font-size:2rem; cursor:pointer; line-height:1; }
+    @media(max-width:560px) { .pr-card { flex-direction:column; } .pr-thumb { flex-basis:auto; width:200px; } }
+  </style>
+  <section class="section-wrap" id="samples">
+    <div class="section-header">
+      <div><div class="section-number">—</div><h2 class="section-title">Sample<br><em>proposals</em></h2></div>
+      <p class="section-intro">A glimpse of the proposals we send. Client names and pricing have been removed.</p>
+    </div>
+    <div class="pr-grid">
+      <article class="pr-card">
+        <button class="pr-thumb" type="button" onclick="prOpen(['/p/proposals/showroom-1.jpg','/p/proposals/showroom-2.jpg','/p/proposals/showroom-3.jpg'])" aria-label="View Showroom Activation"><img src="/p/proposals/showroom-1.jpg" alt="Showroom Activation — sample proposal cover" loading="lazy" width="595" height="842"></button>
+        <div class="pr-body"><h3>Showroom Activation</h3><p class="pr-zh">展厅互动工作站</p><p>A walk-in DIY wreath station for a brand showroom event, with guest flow, package contents, set-up needs and booking terms.</p>
+        <div class="pr-actions"><button type="button" class="btn-primary" onclick="prOpen(['/p/proposals/showroom-1.jpg','/p/proposals/showroom-2.jpg','/p/proposals/showroom-3.jpg'])">View 3 pages</button>
+        <a class="btn-ghost" href="/p/proposals/ICHIGO-sample-proposal-showroom.pdf" download>Download PDF</a></div></div>
+      </article>
+      <article class="pr-card">
+        <button class="pr-thumb" type="button" onclick="prOpen(['/p/proposals/residents-1.jpg','/p/proposals/residents-2.jpg','/p/proposals/residents-3.jpg','/p/proposals/residents-4.jpg'])" aria-label="View Residents’ Workshop Series"><img src="/p/proposals/residents-1.jpg" alt="Residents’ Workshop Series — sample proposal cover" loading="lazy" width="595" height="842"></button>
+        <div class="pr-body"><h3>Residents’ Workshop Series</h3><p class="pr-zh">住客手作工作坊</p><p>Three festive craft options for the residents of a serviced apartment, each with a schedule for the 2-hour session.</p>
+        <div class="pr-actions"><button type="button" class="btn-primary" onclick="prOpen(['/p/proposals/residents-1.jpg','/p/proposals/residents-2.jpg','/p/proposals/residents-3.jpg','/p/proposals/residents-4.jpg'])">View 4 pages</button>
+        <a class="btn-ghost" href="/p/proposals/ICHIGO-sample-proposal-residents.pdf" download>Download PDF</a></div></div>
+      </article>
+    </div>
+    <p class="pr-note">Each proposal is tailored to the client, format and group size. Request yours below.</p>
+  </section>
+  <div id="prModal" onclick="if(event.target===this)prClose()"><button id="prClose" type="button" aria-label="Close" onclick="prClose()">×</button><div id="prPages"></div></div>
+  <script>
+    function prOpen(a){document.getElementById('prPages').innerHTML=a.map(function(s,i){return '<img src="'+s+'" alt="Sample proposal page '+(i+1)+'">'}).join('');var m=document.getElementById('prModal');m.classList.add('open');m.scrollTop=0;document.body.style.overflow='hidden'}
+    function prClose(){document.getElementById('prModal').classList.remove('open');document.body.style.overflow=''}
+    document.addEventListener('keydown',function(e){if(e.key==='Escape')prClose()});
+  </script>
 
   <!-- ⑧ CTA -->
   <section class="cta-section">
